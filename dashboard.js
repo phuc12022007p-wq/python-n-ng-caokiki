@@ -59,18 +59,7 @@
   drawStock();
 
   // MODULE 04: GDP and inflation explorer
-  let gdpChart=null,infChart=null,comboChart=null,scatterChart=null,stageChart=null;
-  function pearson(a,b){
-    const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
-    let num=0,da=0,db=0;for(let i=0;i<n;i++){num+=(a[i]-ma)*(b[i]-mb);da+=(a[i]-ma)**2;db+=(b[i]-mb)**2}
-    return num/Math.sqrt(da*db);
-  }
-  function regressionLine(points){
-    const xs=points.map(p=>p.x),ys=points.map(p=>p.y),mx=xs.reduce((a,b)=>a+b,0)/xs.length,my=ys.reduce((a,b)=>a+b,0)/ys.length;
-    const slope=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0);
-    const intercept=my-slope*mx,min=Math.min(...xs),max=Math.max(...xs);
-    return [{x:min,y:intercept+slope*min},{x:max,y:intercept+slope*max}];
-  }
+  let gdpChart=null,infChart=null,comboChart=null,stageChart=null;
   function drawEconomy(){
     let from=Math.max(1985,Math.min(2024,Number($('eco-from').value)||1985));
     let to=Math.max(1985,Math.min(2024,Number($('eco-to').value)||2024));
@@ -81,21 +70,14 @@
     $('eco-count').textContent=gd.length+' / '+inf.length;
     $('eco-gdp-mean').textContent=Number.isFinite(mean(gd.map(x=>x.gdp)))?fmt(mean(gd.map(x=>x.gdp)))+'%':'—';
     $('eco-inf-mean').textContent=Number.isFinite(mean(inf.map(x=>x.inflation)))?fmt(mean(inf.map(x=>x.inflation)))+'%':'—';
-    $('eco-corr').textContent=both.length>1?pearson(both.map(x=>x.gdp),both.map(x=>x.inflation)).toFixed(3):'—';
     const makeLine=(canvas,labels,data,label,color)=>new Chart(canvas,{type:'line',data:{labels,datasets:[{label,data,borderColor:color,backgroundColor:color+'22',borderWidth:2,pointRadius:2.5,pointHoverRadius:6,tension:.18,fill:true}]},options:baseOptions({scales:{x:{ticks:{color:tickColor,maxTicksLimit:12},grid:{color:gridColor}},y:{ticks:{color:tickColor,callback:v=>v+'%'},grid:{color:gridColor}}}})});
-    [gdpChart,infChart,comboChart,scatterChart,stageChart].forEach(c=>c&&c.destroy());
+    [gdpChart,infChart,comboChart,stageChart].forEach(c=>c&&c.destroy());
     gdpChart=makeLine($('eco-gdp-chart'),gd.map(x=>x.year),gd.map(x=>x.gdp),'Tăng trưởng GDP (%)','#35d8ff');
     infChart=new Chart($('eco-inf-chart'),{type:'bar',data:{labels:inf.map(x=>x.year),datasets:[{label:'Lạm phát (%)',data:inf.map(x=>x.inflation),backgroundColor:'rgba(255,170,78,.72)',borderColor:'#ffb454',borderWidth:1,borderRadius:3}]},options:baseOptions({scales:{x:{ticks:{color:tickColor,maxTicksLimit:12},grid:{color:gridColor}},y:{ticks:{color:tickColor,callback:v=>v+'%'},grid:{color:gridColor}}}})});
     comboChart=new Chart($('eco-combo-chart'),{type:'line',data:{labels:both.map(x=>x.year),datasets:[
       {label:'Tăng trưởng GDP (%)',data:both.map(x=>x.gdp),yAxisID:'y',borderColor:'#35d8ff',backgroundColor:'transparent',borderWidth:2,pointRadius:2.5,tension:.15},
       {label:'Lạm phát (%)',data:both.map(x=>x.inflation),yAxisID:'y1',borderColor:'#ffad52',backgroundColor:'transparent',borderWidth:2,pointRadius:2.5,tension:.15}
     ]},options:baseOptions({scales:{x:{ticks:{color:tickColor,maxTicksLimit:12},grid:{color:gridColor}},y:{position:'left',ticks:{color:'#35d8ff',callback:v=>v+'%'},grid:{color:gridColor},title:{display:true,text:'GDP (%)',color:'#35d8ff'}},y1:{position:'right',ticks:{color:'#ffb454',callback:v=>v+'%'},grid:{drawOnChartArea:false},title:{display:true,text:'Lạm phát (%)',color:'#ffb454'}}}})});
-    const pts=both.map(x=>({x:x.inflation,y:x.gdp,year:x.year}));
-    const line=pts.length>1?regressionLine(pts):[];
-    scatterChart=new Chart($('eco-scatter-chart'),{type:'scatter',data:{datasets:[
-      {label:'Quan sát theo năm',data:pts,backgroundColor:'#35d8ff',pointRadius:4,pointHoverRadius:7},
-      {type:'line',label:'Đường hồi quy tuyến tính',data:line,borderColor:'#ffb454',borderWidth:2,pointRadius:0,showLine:true}
-    ]},options:baseOptions({parsing:false,scales:{x:{type:'linear',title:{display:true,text:'Lạm phát (%)',color:tickColor},ticks:{color:tickColor},grid:{color:gridColor}},y:{title:{display:true,text:'GDP (%)',color:tickColor},ticks:{color:tickColor},grid:{color:gridColor}}},plugins:{tooltip:{callbacks:{label:ctx=>ctx.datasetIndex===0?`Năm ${ctx.raw.year}: lạm phát ${fmt(ctx.raw.x)}%, GDP ${fmt(ctx.raw.y)}%`:`Lạm phát ${fmt(ctx.raw.x)}%, GDP ${fmt(ctx.raw.y)}%`}}}})});
     const periods=[['1996–2007',1996,2007],['2008–2012',2008,2012],['2013–2019',2013,2019],['2020–2024',2020,2024]];
     const periodRows=periods.map(p=>{const arr=both.filter(x=>x.year>=p[1]&&x.year<=p[2]);return {label:p[0],gdp:mean(arr.map(x=>x.gdp)),inf:mean(arr.map(x=>x.inflation))}});
     stageChart=new Chart($('eco-stage-chart'),{type:'bar',data:{labels:periodRows.map(x=>x.label),datasets:[
@@ -105,6 +87,6 @@
   }
   $('eco-apply').addEventListener('click',drawEconomy);
   $('eco-reset').addEventListener('click',()=>{$('eco-from').value=1985;$('eco-to').value=2024;drawEconomy()});
-  $('eco-zoom-reset').addEventListener('click',()=>[gdpChart,infChart,comboChart,scatterChart,stageChart].forEach(c=>c&&c.resetZoom()));
+  $('eco-zoom-reset').addEventListener('click',()=>[gdpChart,infChart,comboChart,stageChart].forEach(c=>c&&c.resetZoom()));
   drawEconomy();
 })();
