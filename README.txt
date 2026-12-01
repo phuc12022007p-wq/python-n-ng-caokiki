@@ -50,3 +50,9 @@ Luu y: Giu nguyen cau truc cac tep va thu muc khi nop bai hoac dua website len G
 - Cac anh chup nguyen trang PDF va anh bieu do tinh trich tu PDF da duoc loai bo khoi giao dien.
 - Cac bieu do du lieu duoc ve truc tiep bang Chart.js trong cac bang phan tich tuong tac.
 - Video mo phong va cac tai nguyen can thiet khac van duoc giu lai.
+
+
+7. NOI DUNG TRUNG LAP VOI BAO CAO PDF
+- Da bo cac muc ket qua/nhan xet lap lai noi dung trong PDF.
+- Website tap trung vao mo hinh, thong ke can thiet, cong cu va bieu do tuong tac.
+- Neu bieu do khong tai, kiem tra Internet do Chart.js duoc nap tu CDN.
