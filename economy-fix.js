@@ -84,6 +84,93 @@
     svg.addEventListener("pointerleave", () => { tip.style.display = "none"; });
   }
 
+  let economyCharts = [];
+  function renderWithChartJS(gdp, inflation, common, grouped) {
+    if (!window.Chart) return false;
+    if (window.ChartZoom) {
+      try { window.Chart.register(window.ChartZoom); } catch (_) {}
+    }
+    economyCharts.forEach(chart => { try { chart.destroy(); } catch (_) {} });
+    economyCharts = [];
+
+    const grid = "rgba(115,166,205,.13)", ticks = "#9db5cc";
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 220, easing: "easeOutQuart" },
+      interaction: { mode: "nearest", intersect: true },
+      events: ["mousemove", "mouseout", "click", "touchstart", "touchmove"],
+      plugins: {
+        legend: { labels: { color: "#c6deef", usePointStyle: true, boxWidth: 8 } },
+        tooltip: {
+          enabled: true, mode: "nearest", intersect: true,
+          backgroundColor: "rgba(2,12,25,.97)", borderColor: "rgba(53,216,255,.65)",
+          borderWidth: 1, titleColor: "#e8f8ff", bodyColor: "#c6e5f7",
+          padding: 12, displayColors: true,
+          callbacks: {
+            label: ctx => `${ctx.dataset.label}: ${fmt(ctx.parsed.y)}%`
+          }
+        },
+        zoom: {
+          pan: { enabled: true, mode: "x" },
+          zoom: {
+            wheel: { enabled: true }, pinch: { enabled: true },
+            drag: { enabled: true, backgroundColor: "rgba(53,216,255,.10)", borderColor: "#35d8ff", borderWidth: 1 },
+            mode: "x"
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: ticks, maxTicksLimit: 12 }, grid: { color: grid } },
+        y: { ticks: { color: ticks, callback: value => `${fmt(value)}%` }, grid: { color: grid } }
+      }
+    };
+    const line = (id, labels, datasets) => {
+      const canvas = $(id);
+      if (!canvas) return;
+      const chart = new Chart(canvas, { type: "line", data: { labels, datasets }, options: commonOptions });
+      economyCharts.push(chart);
+    };
+    line("eco-gdp-chart", gdp.map(r=>r.year), [{
+      label: "Tăng trưởng GDP (%)", data: gdp.map(r=>r.gdp),
+      borderColor: "#35d8ff", backgroundColor: "rgba(53,216,255,.10)",
+      borderWidth: 2.4, pointRadius: 2.8, pointHoverRadius: 7,
+      pointHitRadius: 14, tension: .2, fill: true
+    }]);
+    const infCanvas = $("eco-inf-chart");
+    if (infCanvas) {
+      economyCharts.push(new Chart(infCanvas, {
+        type: "bar",
+        data: { labels: inflation.map(r=>r.year), datasets: [{
+          label: "Lạm phát (%)", data: inflation.map(r=>r.inflation),
+          backgroundColor: "rgba(255,180,84,.78)", borderColor: "#ffb454",
+          borderWidth: 1, borderRadius: 4, hoverBackgroundColor: "#ffd08b"
+        }]},
+        options: commonOptions
+      }));
+    }
+    line("eco-combo-chart", common.map(r=>r.year), [
+      { label: "Tăng trưởng GDP (%)", data: common.map(r=>r.gdp), borderColor: "#35d8ff",
+        backgroundColor: "rgba(53,216,255,.06)", borderWidth: 2.4, pointRadius: 3,
+        pointHoverRadius: 7, pointHitRadius: 14, tension: .18 },
+      { label: "Lạm phát (%)", data: common.map(r=>r.inflation), borderColor: "#ffb454",
+        backgroundColor: "rgba(255,180,84,.04)", borderWidth: 2.4, pointRadius: 3,
+        pointHoverRadius: 7, pointHitRadius: 14, tension: .18 }
+    ]);
+    const stageCanvas = $("eco-stage-chart");
+    if (stageCanvas) {
+      economyCharts.push(new Chart(stageCanvas, {
+        type: "bar",
+        data: { labels: grouped.map(r=>r.label), datasets: [
+          { label: "GDP trung bình (%)", data: grouped.map(r=>r.gdp), backgroundColor: "rgba(53,216,255,.82)", borderRadius: 3 },
+          { label: "Lạm phát trung bình (%)", data: grouped.map(r=>r.inflation), backgroundColor: "rgba(255,180,84,.82)", borderRadius: 3 }
+        ]},
+        options: commonOptions
+      }));
+    }
+    return true;
+  }
+
   function renderEconomy() {
     if (typeof GDP_ROWS === "undefined" || typeof INFLATION_ROWS === "undefined") return;
     const fromInput = $("eco-from"), toInput = $("eco-to");
@@ -121,6 +208,7 @@
       const rows = common.filter(r=>r.year>=a && r.year<=b);
       return {label, gdp:mean(rows.map(r=>r.gdp)), inflation:mean(rows.map(r=>r.inflation))};
     });
+    if (renderWithChartJS(gdp, inflation, common, grouped)) return;
     drawOne("eco-stage-chart", grouped.map(r=>r.label), [
       {label:"GDP trung bình (%)", values:grouped.map(r=>r.gdp), color:"#35d8ff"},
       {label:"Lạm phát trung bình (%)", values:grouped.map(r=>r.inflation), color:"#ffb454"}

@@ -32,3 +32,6 @@
 .economy-tooltip strong{color:#35d8ff;font-size:13px;margin-bottom:2px}
 .economy-tooltip span{color:#b6cce0}
 .economy-tooltip b{color:#fff;font-size:15px;margin-top:3px}
+
+/* Canvas charts keep smooth native Chart.js hover/touch interactions */
+.canvas-box canvas{display:block!important;width:100%!important;height:100%!important;touch-action:pan-y}
