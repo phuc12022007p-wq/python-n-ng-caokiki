@@ -18,3 +18,8 @@
 .chart-load-error{height:100%;min-height:260px;display:grid;place-items:center;text-align:center;padding:24px;color:#9db5cc;font-size:13px;border:1px dashed rgba(53,216,255,.24);border-radius:8px}
 
 .fallback-title{font-size:12px;color:#9db5cc;margin:4px 0 8px}.canvas-box svg{width:100%;height:calc(100% - 20px);overflow:visible}.chart-load-error{height:100%;min-height:260px;display:grid;place-items:center;text-align:center;padding:24px;color:#9db5cc;font-size:13px;border:1px dashed rgba(53,216,255,.24);border-radius:8px}
+
+/* Bieu do GDP/lam phat: SVG tu ve, khong phu thuoc Chart.js */
+.canvas-box:has(.economy-svg){min-height:300px}
+.economy-svg{display:block;width:100%;height:auto;min-height:250px;overflow:visible}
+.economy-svg-legend{display:flex;flex-wrap:wrap;align-items:center;min-height:22px}

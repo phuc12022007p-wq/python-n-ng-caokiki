@@ -1,0 +1,129 @@
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+
+  function drawOne(id, labels, datasets, kind) {
+    const canvas = $(id);
+    if (!canvas) return;
+    const box = canvas.closest(".canvas-box");
+    if (!box || !labels.length) return;
+
+    const W = 900, H = 340, L = 68, R = 24, T = 28, B = 48;
+    const PW = W - L - R, PH = H - T - B;
+    const all = datasets.flatMap(ds => ds.values.map(Number)).filter(Number.isFinite);
+    if (!all.length) return;
+    let min = Math.min(0, ...all), max = Math.max(0, ...all);
+    if (max === min) max = min + 1;
+    const x = i => L + (labels.length === 1 ? PW / 2 : i * PW / (labels.length - 1));
+    const y = v => T + (max - v) / (max - min) * PH;
+    let body = "";
+
+    for (let k = 0; k <= 5; k++) {
+      const v = min + (max - min) * k / 5, yy = y(v);
+      body += `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="rgba(145,180,210,.18)"/>`;
+      body += `<text x="${L-10}" y="${yy+4}" text-anchor="end" fill="#9db5cc" font-size="12">${fmt(v)}%</text>`;
+    }
+
+    if (kind === "bar") {
+      const slot = PW / labels.length;
+      const groupWidth = Math.min(52, slot * .72);
+      const bw = groupWidth / datasets.length;
+      datasets.forEach((ds, di) => ds.values.forEach((v, i) => {
+        const xx = L + i * slot + (slot - groupWidth) / 2 + di * bw;
+        const yy = y(Number(v));
+        const zero = y(0);
+        body += `<rect x="${xx}" y="${Math.min(yy,zero)}" width="${Math.max(2,bw-3)}" height="${Math.max(1,Math.abs(zero-yy))}" rx="2" fill="${ds.color}" opacity=".82"><title>${labels[i]} · ${ds.label}: ${fmt(v)}%</title></rect>`;
+      }));
+    } else {
+      datasets.forEach(ds => {
+        const pts = ds.values.map((v,i) => `${x(i)},${y(Number(v))}`).join(" ");
+        body += `<polyline points="${pts}" fill="none" stroke="${ds.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+        ds.values.forEach((v,i) => {
+          body += `<circle cx="${x(i)}" cy="${y(Number(v))}" r="3.5" fill="${ds.color}"><title>${labels[i]} · ${ds.label}: ${fmt(v)}%</title></circle>`;
+        });
+      });
+    }
+
+    const step = Math.max(1, Math.ceil(labels.length / 10));
+    labels.forEach((lab,i) => {
+      if (i % step === 0 || i === labels.length - 1) {
+        body += `<text x="${x(i)}" y="${H-14}" text-anchor="middle" fill="#9db5cc" font-size="11">${lab}</text>`;
+      }
+    });
+    const legend = datasets.map(ds =>
+      `<span style="display:inline-flex;align-items:center;gap:7px;margin:0 18px 7px 0;color:#c9deed;font-size:12px"><i style="width:10px;height:10px;border-radius:50%;background:${ds.color};display:inline-block"></i>${ds.label}</span>`
+    ).join("");
+    box.innerHTML = `<div class="economy-svg-legend">${legend}</div><svg class="economy-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ ${id}">${body}</svg>`;
+  }
+
+  function renderEconomy() {
+    if (typeof GDP_ROWS === "undefined" || typeof INFLATION_ROWS === "undefined") return;
+    const fromInput = $("eco-from"), toInput = $("eco-to");
+    if (!fromInput || !toInput) return;
+    let from = Math.max(1985, Math.min(2024, Number(fromInput.value) || 1985));
+    let to = Math.max(1985, Math.min(2024, Number(toInput.value) || 2024));
+    if (from > to) [from, to] = [to, from];
+    fromInput.value = from; toInput.value = to;
+
+    const gdp = GDP_ROWS.filter(r => r.year >= from && r.year <= to);
+    const inflation = INFLATION_ROWS.filter(r => r.year >= from && r.year <= to);
+    const infByYear = new Map(inflation.map(r => [r.year, r.inflation]));
+    const common = gdp.filter(r => infByYear.has(r.year)).map(r => ({
+      year: r.year, gdp: r.gdp, inflation: infByYear.get(r.year)
+    }));
+    const mean = arr => arr.length ? arr.reduce((a,b) => a + b, 0) / arr.length : NaN;
+
+    $("eco-count").textContent = `${gdp.length} / ${inflation.length}`;
+    $("eco-gdp-mean").textContent = Number.isFinite(mean(gdp.map(r=>r.gdp))) ? `${fmt(mean(gdp.map(r=>r.gdp)))}%` : "—";
+    $("eco-inf-mean").textContent = Number.isFinite(mean(inflation.map(r=>r.inflation))) ? `${fmt(mean(inflation.map(r=>r.inflation)))}%` : "—";
+
+    drawOne("eco-gdp-chart", gdp.map(r=>r.year), [
+      {label:"Tăng trưởng GDP (%)", values:gdp.map(r=>r.gdp), color:"#35d8ff"}
+    ], "line");
+    drawOne("eco-inf-chart", inflation.map(r=>r.year), [
+      {label:"Lạm phát (%)", values:inflation.map(r=>r.inflation), color:"#ffb454"}
+    ], "bar");
+    drawOne("eco-combo-chart", common.map(r=>r.year), [
+      {label:"Tăng trưởng GDP (%)", values:common.map(r=>r.gdp), color:"#35d8ff"},
+      {label:"Lạm phát (%)", values:common.map(r=>r.inflation), color:"#ffb454"}
+    ], "line");
+
+    const ranges = [["1996–2007",1996,2007],["2008–2012",2008,2012],["2013–2019",2013,2019],["2020–2024",2020,2024]];
+    const grouped = ranges.map(([label,a,b]) => {
+      const rows = common.filter(r=>r.year>=a && r.year<=b);
+      return {label, gdp:mean(rows.map(r=>r.gdp)), inflation:mean(rows.map(r=>r.inflation))};
+    });
+    drawOne("eco-stage-chart", grouped.map(r=>r.label), [
+      {label:"GDP trung bình (%)", values:grouped.map(r=>r.gdp), color:"#35d8ff"},
+      {label:"Lạm phát trung bình (%)", values:grouped.map(r=>r.inflation), color:"#ffb454"}
+    ], "bar");
+  }
+
+  function activateIfVisible() {
+    const panel = $("panel-economy");
+    if (panel && panel.classList.contains("active")) {
+      requestAnimationFrame(() => requestAnimationFrame(renderEconomy));
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    $("eco-apply")?.addEventListener("click", renderEconomy);
+    $("eco-reset")?.addEventListener("click", () => {
+      $("eco-from").value = 1985; $("eco-to").value = 2024; renderEconomy();
+    });
+    $("eco-zoom-reset")?.addEventListener("click", renderEconomy);
+
+    document.querySelectorAll('.project-tab[data-tab="economy"]').forEach(btn => {
+      btn.addEventListener("click", () => setTimeout(activateIfVisible, 80));
+    });
+    window.addEventListener("project-tab-opened", e => {
+      if (e.detail === "economy") setTimeout(activateIfVisible, 80);
+    });
+    const panel = $("panel-economy");
+    if (panel && window.MutationObserver) {
+      new MutationObserver(activateIfVisible).observe(panel, {attributes:true, attributeFilter:["class"]});
+    }
+    activateIfVisible();
+  });
+})();
