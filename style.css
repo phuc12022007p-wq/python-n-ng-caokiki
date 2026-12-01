@@ -23,3 +23,12 @@
 .canvas-box:has(.economy-svg){min-height:300px}
 .economy-svg{display:block;width:100%;height:auto;min-height:250px;overflow:visible}
 .economy-svg-legend{display:flex;flex-wrap:wrap;align-items:center;min-height:22px}
+
+/* Tooltip tuong tac cho bieu do SVG kinh te */
+.economy-svg{touch-action:pan-y}
+.economy-mark{cursor:crosshair;pointer-events:all}
+.economy-tooltip{display:none;position:absolute;z-index:30;transform:translateX(-50%);min-width:150px;max-width:230px;padding:10px 13px;border:1px solid rgba(53,216,255,.55);border-radius:9px;background:rgba(3,14,29,.97);box-shadow:0 8px 26px rgba(0,0,0,.38);color:#d9efff;font-size:12px;line-height:1.45;pointer-events:none;text-align:left}
+.economy-tooltip strong,.economy-tooltip span,.economy-tooltip b{display:block}
+.economy-tooltip strong{color:#35d8ff;font-size:13px;margin-bottom:2px}
+.economy-tooltip span{color:#b6cce0}
+.economy-tooltip b{color:#fff;font-size:15px;margin-top:3px}

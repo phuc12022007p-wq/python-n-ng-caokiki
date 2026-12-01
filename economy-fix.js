@@ -33,14 +33,14 @@
         const xx = L + i * slot + (slot - groupWidth) / 2 + di * bw;
         const yy = y(Number(v));
         const zero = y(0);
-        body += `<rect x="${xx}" y="${Math.min(yy,zero)}" width="${Math.max(2,bw-3)}" height="${Math.max(1,Math.abs(zero-yy))}" rx="2" fill="${ds.color}" opacity=".82"><title>${labels[i]} · ${ds.label}: ${fmt(v)}%</title></rect>`;
+        body += `<rect class="economy-mark" data-tip="${labels[i]}|${ds.label}|${fmt(v)}%" x="${xx}" y="${Math.min(yy,zero)}" width="${Math.max(2,bw-3)}" height="${Math.max(1,Math.abs(zero-yy))}" rx="2" fill="${ds.color}" opacity=".86"><title>${labels[i]} · ${ds.label}: ${fmt(v)}%</title></rect>`;
       }));
     } else {
       datasets.forEach(ds => {
         const pts = ds.values.map((v,i) => `${x(i)},${y(Number(v))}`).join(" ");
         body += `<polyline points="${pts}" fill="none" stroke="${ds.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
         ds.values.forEach((v,i) => {
-          body += `<circle cx="${x(i)}" cy="${y(Number(v))}" r="3.5" fill="${ds.color}"><title>${labels[i]} · ${ds.label}: ${fmt(v)}%</title></circle>`;
+          body += `<circle class="economy-mark" data-tip="${labels[i]}|${ds.label}|${fmt(v)}%" cx="${x(i)}" cy="${y(Number(v))}" r="6" fill="${ds.color}" stroke="#061321" stroke-width="1.5"><title>${labels[i]} · ${ds.label}: ${fmt(v)}%</title></circle>`;
         });
       });
     }
@@ -54,7 +54,34 @@
     const legend = datasets.map(ds =>
       `<span style="display:inline-flex;align-items:center;gap:7px;margin:0 18px 7px 0;color:#c9deed;font-size:12px"><i style="width:10px;height:10px;border-radius:50%;background:${ds.color};display:inline-block"></i>${ds.label}</span>`
     ).join("");
-    box.innerHTML = `<div class="economy-svg-legend">${legend}</div><svg class="economy-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ ${id}">${body}</svg>`;
+    box.style.position = "relative";
+    box.innerHTML = `<div class="economy-svg-legend">${legend}</div><svg class="economy-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ ${id}">${body}</svg><div class="economy-tooltip" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg");
+    const tip = box.querySelector(".economy-tooltip");
+    const showTip = mark => {
+      if (!mark || !mark.dataset.tip) return;
+      const parts = mark.dataset.tip.split("|");
+      tip.innerHTML = `<strong>${parts[0]}</strong><span>${parts[1]}</span><b>${parts[2]}</b>`;
+      tip.style.display = "block";
+      const mr = mark.getBoundingClientRect(), br = box.getBoundingClientRect();
+      let left = mr.left + mr.width / 2 - br.left + box.scrollLeft;
+      let top = mr.top - br.top + box.scrollTop - 58;
+      left = Math.max(78, Math.min(br.width - 78, left));
+      top = Math.max(8, top);
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    };
+    svg.addEventListener("pointerover", e => showTip(e.target.closest(".economy-mark")));
+    svg.addEventListener("pointermove", e => {
+      const mark = e.target.closest(".economy-mark");
+      if (mark) showTip(mark);
+      else tip.style.display = "none";
+    });
+    svg.addEventListener("pointerdown", e => {
+      const mark = e.target.closest(".economy-mark");
+      if (mark) { showTip(mark); e.preventDefault(); }
+    });
+    svg.addEventListener("pointerleave", () => { tip.style.display = "none"; });
   }
 
   function renderEconomy() {
