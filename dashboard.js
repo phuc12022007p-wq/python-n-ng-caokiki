@@ -1,33 +1,71 @@
 (function(){
   if(!window.Chart){
-    const fmtFallback=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:1});
-    const makeFallback=(id,rows,key,label,color,type='line')=>{
-      const box=document.getElementById(id)?.parentElement;
-      if(!box||!rows?.length)return;
-      const w=760,h=270,pad={l:55,r:18,t:18,b:38};
-      const vals=rows.map(r=>Number(r[key])).filter(Number.isFinite);
-      if(!vals.length)return;
-      const min=Math.min(0,...vals),max=Math.max(...vals),span=(max-min)||1;
-      const x=i=>pad.l+i*(w-pad.l-pad.r)/Math.max(1,rows.length-1);
-      const y=v=>h-pad.b-(v-min)/span*(h-pad.t-pad.b);
-      let marks='';
-      for(let k=0;k<=4;k++){const v=min+span*k/4, yy=y(v);marks+=`<line x1="${pad.l}" y1="${yy}" x2="${w-pad.r}" y2="${yy}" stroke="rgba(130,170,205,.18)"/><text x="${pad.l-8}" y="${yy+4}" text-anchor="end" fill="#9db5cc" font-size="11">${fmtFallback(v)}%</text>`;}
-      const points=rows.map((r,i)=>`${x(i)},${y(Number(r[key]))}`).join(' ');
-      let shape=type==='bar'?rows.map((r,i)=>{const bw=Math.max(2,(w-pad.l-pad.r)/rows.length*.65),xx=pad.l+i*(w-pad.l-pad.r)/rows.length;return `<rect x="${xx}" y="${y(Number(r[key]))}" width="${bw}" height="${Math.max(1,h-pad.b-y(Number(r[key])))}" fill="${color}" opacity=".78"><title>${r.year}: ${fmtFallback(r[key])}%</title></rect>`}).join(''):`<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.8"/>`+rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(Number(r[key]))}" r="3" fill="${color}"><title>${r.year}: ${fmtFallback(r[key])}%</title></circle>`).join('');
-      box.innerHTML=`<div class="fallback-title">${label}</div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${marks}${shape}<text x="${pad.l}" y="${h-9}" fill="#9db5cc" font-size="11">${rows[0].year}</text><text x="${w-pad.r}" y="${h-9}" text-anchor="end" fill="#9db5cc" font-size="11">${rows[rows.length-1].year}</text></svg>`;
+    // SVG fallback: charts remain visible even when the Chart.js CDN is blocked.
+    const $id=id=>document.getElementById(id);
+    const fmt=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:2});
+    const renderSVG=(id,labels,series,kind='line')=>{
+      const box=$id(id)?.parentElement;
+      if(!box||!labels.length)return;
+      const W=760,H=290,L=58,R=18,T=18,B=42,plotW=W-L-R,plotH=H-T-B;
+      const all=series.flatMap(s=>s.data.map(Number).filter(Number.isFinite));
+      if(!all.length)return;
+      let min=Math.min(0,...all),max=Math.max(...all); if(max===min)max=min+1;
+      const y=v=>T+(max-v)/(max-min)*plotH;
+      const x=i=>L+(labels.length<=1?plotW/2:i*plotW/(labels.length-1));
+      let svg='';
+      for(let k=0;k<=4;k++){
+        const v=min+(max-min)*k/4, yy=y(v);
+        svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="rgba(130,170,205,.18)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" fill="#9db5cc" font-size="11">${fmt(v)}%</text>`;
+      }
+      if(kind==='bar'){
+        const groupW=plotW/Math.max(1,labels.length), barW=groupW/(series.length+1);
+        series.forEach((s,si)=>s.data.forEach((v,i)=>{
+          const xx=L+i*groupW+si*barW+barW*.12, yy=y(Number(v));
+          svg+=`<rect x="${xx}" y="${yy}" width="${barW*.76}" height="${Math.max(1,T+plotH-yy)}" rx="2" fill="${s.color}" opacity=".82"><title>${labels[i]} · ${s.label}: ${fmt(v)}%</title></rect>`;
+        }));
+      }else{
+        series.forEach(s=>{
+          const pts=s.data.map((v,i)=>`${x(i)},${y(Number(v))}`).join(' ');
+          svg+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+          s.data.forEach((v,i)=>{svg+=`<circle cx="${x(i)}" cy="${y(Number(v))}" r="3.2" fill="${s.color}"><title>${labels[i]} · ${s.label}: ${fmt(v)}%</title></circle>`;});
+        });
+      }
+      const step=Math.max(1,Math.ceil(labels.length/9));
+      labels.forEach((lab,i)=>{if(i%step===0||i===labels.length-1)svg+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle" fill="#9db5cc" font-size="10">${lab}</text>`;});
+      const legend=series.map((s,i)=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;color:#c6deef;font-size:11px"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${s.color}"></i>${s.label}</span>`).join('');
+      box.innerHTML=`<div style="margin:0 0 8px">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ dữ liệu">${svg}</svg>`;
+    };
+    const drawFallbackEconomy=()=>{
+      const from=Math.max(1985,Math.min(2024,Number($id('eco-from').value)||1985));
+      const to=Math.max(1985,Math.min(2024,Number($id('eco-to').value)||2024));
+      const lo=Math.min(from,to),hi=Math.max(from,to);
+      const gd=GDP_ROWS.filter(r=>r.year>=lo&&r.year<=hi);
+      const inf=INFLATION_ROWS.filter(r=>r.year>=lo&&r.year<=hi);
+      const infMap=new Map(inf.map(r=>[r.year,r.inflation]));
+      const both=gd.filter(r=>infMap.has(r.year)).map(r=>({year:r.year,gdp:r.gdp,inflation:infMap.get(r.year)}));
+      const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN;
+      $id('eco-count').textContent=gd.length+' / '+inf.length;
+      $id('eco-gdp-mean').textContent=Number.isFinite(avg(gd.map(r=>r.gdp)))?fmt(avg(gd.map(r=>r.gdp)))+'%':'—';
+      $id('eco-inf-mean').textContent=Number.isFinite(avg(inf.map(r=>r.inflation)))?fmt(avg(inf.map(r=>r.inflation)))+'%':'—';
+      renderSVG('eco-gdp-chart',gd.map(r=>r.year),[{label:'Tăng trưởng GDP (%)',data:gd.map(r=>r.gdp),color:'#35d8ff'}]);
+      renderSVG('eco-inf-chart',inf.map(r=>r.year),[{label:'Lạm phát (%)',data:inf.map(r=>r.inflation),color:'#ffb454'}],'bar');
+      renderSVG('eco-combo-chart',both.map(r=>r.year),[
+        {label:'Tăng trưởng GDP (%)',data:both.map(r=>r.gdp),color:'#35d8ff'},
+        {label:'Lạm phát (%)',data:both.map(r=>r.inflation),color:'#ffb454'}
+      ]);
+      const periods=[['1996–2007',1996,2007],['2008–2012',2008,2012],['2013–2019',2013,2019],['2020–2024',2020,2024]];
+      const stage=periods.map(([label,a,b])=>{const z=both.filter(r=>r.year>=a&&r.year<=b);return {label,gdp:avg(z.map(r=>r.gdp)),inflation:avg(z.map(r=>r.inflation))};});
+      renderSVG('eco-stage-chart',stage.map(r=>r.label),[
+        {label:'GDP trung bình (%)',data:stage.map(r=>r.gdp),color:'#35d8ff'},
+        {label:'Lạm phát trung bình (%)',data:stage.map(r=>r.inflation),color:'#ffb454'}
+      ],'bar');
     };
     if(typeof GDP_ROWS!=='undefined'&&typeof INFLATION_ROWS!=='undefined'){
-      makeFallback('eco-gdp-chart',GDP_ROWS,'gdp','Tăng trưởng GDP Việt Nam (%)','#35d8ff');
-      makeFallback('eco-inf-chart',INFLATION_ROWS,'inflation','Lạm phát Việt Nam (%)','#ffb454','bar');
-      const infMap=new Map(INFLATION_ROWS.map(r=>[r.year,r.inflation]));
-      const both=GDP_ROWS.filter(r=>infMap.has(r.year)).map(r=>({year:r.year,gdp:r.gdp,inflation:infMap.get(r.year)}));
-      makeFallback('eco-combo-chart',both,'gdp','GDP và lạm phát (GDP)','#35d8ff');
-      const stage=[['1996–2007',1996,2007],['2008–2012',2008,2012],['2013–2019',2013,2019],['2020–2024',2020,2024]];
-      const avg=(a,k)=>a.reduce((s,r)=>s+Number(r[k]),0)/Math.max(1,a.length);
-      const stageRows=stage.map(([label,a,b])=>{const z=both.filter(r=>r.year>=a&&r.year<=b);return {year:label,gdp:avg(z,'gdp'),inflation:avg(z,'inflation')}});
-      makeFallback('eco-stage-chart',stageRows,'gdp','GDP trung bình theo giai đoạn (%)','#35d8ff');
+      drawFallbackEconomy();
+      $id('eco-apply').addEventListener('click',drawFallbackEconomy);
+      $id('eco-reset').addEventListener('click',()=>{$id('eco-from').value=1985;$id('eco-to').value=2024;drawFallbackEconomy();});
+      $id('eco-zoom-reset').addEventListener('click',drawFallbackEconomy);
     }
-    document.querySelectorAll('.canvas-box').forEach(box=>{if(!box.innerHTML.trim())box.innerHTML='<div class="chart-load-error">Biểu đồ tương tác cần kết nối Internet để tải thư viện Chart.js.</div>';});
     return;
   }
   if(window.ChartZoom) Chart.register(window.ChartZoom);

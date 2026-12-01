@@ -1,105 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050914"><title>Báo cáo dự án | Ứng dụng Python nâng cao</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#050914" name="theme-color"/><title>Báo cáo dự án | Ứng dụng Python nâng cao</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.2.0/dist/chartjs-plugin-zoom.min.js"></script>
-
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#home">BÁO CÁO<span style="color:#35d8ff"> / </span><b>DỰ ÁN</b></a><div class="navright"><span class="status">PYTHON NÂNG CAO · 2025—2026</span><button class="btn" onclick="showHome()">Trang chủ</button></div></div></header>
 <main class="wrap" id="home">
-<section class="hero"><div><div class="eyebrow">GIỚI THIỆU BÁO CÁO DỰ ÁN / 2026</div><h1>ỨNG DỤNG<br><span>PYTHON</span><br>NÂNG CAO</h1><p>Báo cáo các chuyên đề mô phỏng, phân tích dữ liệu và trực quan hóa bằng Python.</p>
+<section class="hero"><div><div class="eyebrow">GIỚI THIỆU BÁO CÁO DỰ ÁN / 2026</div><h1>ỨNG DỤNG<br/><span>PYTHON</span><br/>NÂNG CAO</h1><p>Báo cáo các chuyên đề mô phỏng, phân tích dữ liệu và trực quan hóa bằng Python.</p>
 <div class="actions"><button class="btn primary" onclick="openTab('brownian')">Khám phá các chuyên đề ↗</button><a class="btn" href="media/bao-cao-python-nang-cao.pdf" target="_blank">Xem báo cáo PDF</a></div><div class="notice">Bốn chuyên đề được trình bày trong bốn thẻ riêng biệt. Chọn chuyên đề muốn xem; các nội dung còn lại sẽ được ẩn.</div></div>
-<div class="hero-art"><div class="orb"></div><div class="float-tag tag1">01 / MÔ PHỎNG</div><div class="float-tag tag2">02 / PHÂN TÍCH DỮ LIỆU</div><div class="float-tag tag3">03 / HỌC MÁY</div><div class="core"><div class="dots"><i></i><i></i><i></i></div><div style="font:600 12px 'Space Grotesk';color:#bcecff;letter-spacing:.12em">TỔNG QUAN DỰ ÁN</div><div class="mini-line" style="width:90%"></div><div class="mini-line" style="width:65%"></div><div class="mini-chart"><svg viewBox="0 0 170 90" preserveAspectRatio="none"><polyline points="0,72 20,58 38,64 58,34 78,48 99,18 118,40 140,12 170,23" fill="none" stroke="#32d5ff" stroke-width="2.5"/><polyline points="0,72 20,58 38,64 58,34 78,48 99,18 118,40 140,12 170,23 170,90 0,90" fill="rgba(0,155,255,.13)" stroke="none"/></svg></div><div class="mini-line" style="width:78%;margin-top:20px"></div><div class="mini-line" style="width:48%"></div></div></div></section>
+<div class="hero-art"><div class="orb"></div><div class="float-tag tag1">01 / MÔ PHỎNG</div><div class="float-tag tag2">02 / PHÂN TÍCH DỮ LIỆU</div><div class="float-tag tag3">03 / HỌC MÁY</div><div class="core"><div class="dots"><i></i><i></i><i></i></div><div style="font:600 12px 'Space Grotesk';color:#bcecff;letter-spacing:.12em">TỔNG QUAN DỰ ÁN</div><div class="mini-line" style="width:90%"></div><div class="mini-line" style="width:65%"></div><div class="mini-chart"><svg preserveaspectratio="none" viewbox="0 0 170 90"><polyline fill="none" points="0,72 20,58 38,64 58,34 78,48 99,18 118,40 140,12 170,23" stroke="#32d5ff" stroke-width="2.5"></polyline><polyline fill="rgba(0,155,255,.13)" points="0,72 20,58 38,64 58,34 78,48 99,18 118,40 140,12 170,23 170,90 0,90" stroke="none"></polyline></svg></div><div class="mini-line" style="width:78%;margin-top:20px"></div><div class="mini-line" style="width:48%"></div></div></div></section>
 <section id="workspace"><div class="section-head"><div><div class="eyebrow">KHÔNG GIAN BÁO CÁO</div><h2>Chọn chuyên đề báo cáo</h2><p>Chỉ nội dung của chuyên đề đang chọn được hiển thị.</p></div><span class="pill">04 CHUYÊN ĐỀ</span></div>
-<nav class="project-nav" aria-label="Danh sách chuyên đề">
+<nav aria-label="Danh sách chuyên đề" class="project-nav">
 <button class="project-tab" data-tab="brownian" onclick="openTab('brownian')"><span class="tab-num">CHUYÊN ĐỀ 01</span><strong>Chuyển động Brown</strong><small>Mô phỏng bước ngẫu nhiên Gauss 3 chiều</small></button>
 <button class="project-tab" data-tab="stock" onclick="openTab('stock')"><span class="tab-num">CHUYÊN ĐỀ 02</span><strong>Phân tích cổ phiếu</strong><small>Bảng phân tích dữ liệu ABC-27</small></button>
 <button class="project-tab" data-tab="regression" onclick="openTab('regression')"><span class="tab-num">CHUYÊN ĐỀ 03</span><strong>Hồi quy tuyến tính</strong><small>Dự đoán cholesterol theo tuổi và BMI</small></button>
 <button class="project-tab" data-tab="economy" onclick="openTab('economy')"><span class="tab-num">CHUYÊN ĐỀ 04</span><strong>Kinh tế Việt Nam</strong><small>Lạm phát và tăng trưởng GDP</small></button>
 </nav>
-
 <section class="content-panel" id="panel-brownian"><div class="panel-top"><div><div class="eyebrow">CHUYÊN ĐỀ 01 / MÔ PHỎNG NGẪU NHIÊN</div><h2>Mô phỏng chuyển động Brown</h2><p>Xây dựng bước ngẫu nhiên Gauss ba chiều cho ba hạt bụi trong hộp lập phương kín, có truy vết quỹ đạo và điều kiện biên phản xạ.</p></div><span class="pill">NUMPY · MATPLOTLIB</span></div>
 <div class="stats"><div class="stat"><b>03</b><span>Số hạt bụi</span></div><div class="stat"><b>600</b><span>Số bước mô phỏng</span></div><div class="stat"><b>0,25</b><span>Độ lệch chuẩn σ của mỗi tọa độ</span></div></div>
-<div class="grid2" style="margin-top:18px"><article class="card"><h3>01. Cơ sở lý thuyết và mô hình</h3><p>Mỗi tọa độ của mỗi bước là biến ngẫu nhiên độc lập có phân phối chuẩn N(0, σ²). Ba hạt cùng xuất phát từ gốc tọa độ trong hộp [−5, 5]³.</p><ul><li>Hạt giống ngẫu nhiên (SEED) = 27 để tái lập kết quả.</li><li>Độ dài quỹ đạo (TRAIL) = 120 bước gần nhất được vẽ.</li><li>Tốc độ video = 30 khung hình/giây.</li><li>Điều kiện biên phản xạ giữ hạt trong hộp.</li></ul></article><article class="card"><h3>02. Video mô phỏng</h3><div class="media-frame"><video controls preload="metadata"><source src="media/brownian_simulation.mp4" type="video/mp4">Trình duyệt của bạn không hỗ trợ phát video.</video></div><p>Video mô phỏng 600 khung hình, thể hiện quỹ đạo của ba hạt và các hình chiếu xy, yz, xz.</p></article></div>
-<div class="card"><h3>04. Mã nguồn Python</h3><p>Mã mô phỏng, hàm phản xạ biên và xuất video bằng FFMpegWriter.</p><div class="code-actions"><a class="btn" href="code/phan-1-brownian.py" download>Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code1')">Xem mã nguồn Python</button></div><pre class="codebox" id="code1" hidden></pre></div></section>
-
+<div class="grid2" style="margin-top:18px"><article class="card"><h3>01. Cơ sở lý thuyết và mô hình</h3><p>Mỗi tọa độ của mỗi bước là biến ngẫu nhiên độc lập có phân phối chuẩn N(0, σ²). Ba hạt cùng xuất phát từ gốc tọa độ trong hộp [−5, 5]³.</p><ul><li>Hạt giống ngẫu nhiên (SEED) = 27 để tái lập kết quả.</li><li>Độ dài quỹ đạo (TRAIL) = 120 bước gần nhất được vẽ.</li><li>Tốc độ video = 30 khung hình/giây.</li><li>Điều kiện biên phản xạ giữ hạt trong hộp.</li></ul></article><article class="card"><h3>02. Video mô phỏng</h3><div class="media-frame"><video controls="" preload="metadata"><source src="media/brownian_simulation.mp4" type="video/mp4"/>Trình duyệt của bạn không hỗ trợ phát video.</video></div><p>Video mô phỏng 600 khung hình, thể hiện quỹ đạo của ba hạt và các hình chiếu xy, yz, xz.</p></article></div>
+<div class="card"><h3>03. Mã nguồn Python</h3><p>Mã mô phỏng, hàm phản xạ biên và xuất video bằng FFMpegWriter.</p><div class="code-actions"><a class="btn" download="" href="code/phan-1-brownian.py">Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code1')">Xem mã nguồn Python</button></div><pre class="codebox" hidden="" id="code1"></pre></div></section>
 <section class="content-panel" id="panel-stock"><div class="panel-top"><div><div class="eyebrow">CHUYÊN ĐỀ 02 / PHÂN TÍCH TÀI CHÍNH</div><h2>Phân tích dữ liệu giá cổ phiếu</h2><p>Phân tích dữ liệu abc-27.csv gồm 365 phiên và 7 cột giá; xây dựng bộ lọc, bảng thống kê và biểu đồ giá kèm đường trung bình động MA.</p></div><span class="pill">PANDAS · TIỆN ÍCH TƯƠNG TÁC</span></div>
 <div class="stats"><div class="stat"><b>365</b><span>Số phiên dữ liệu</span></div><div class="stat"><b>7</b><span>Cột giá</span></div><div class="stat"><b>10 ngày</b><span>MA mặc định</span></div></div>
 <div class="grid2" style="margin-top:18px"><article class="card"><h3>01. Ba nhóm chức năng</h3><ul><li><b>Bộ lọc:</b> chọn cột Giá_1 đến Giá_7, chu kỳ MA 2–50 ngày, khoảng thời gian và số dòng.</li><li><b>Bảng số liệu:</b> ngày, giá, MA và thống kê mô tả.</li><li><b>Biểu đồ:</b> đường giá và đường MA nét đứt.</li><li>Nút Áp dụng và Đặt lại điều khiển cập nhật.</li></ul></article><article class="card"><h3>02. Thống kê Giá_1</h3><table class="table"><tr><th>Chỉ tiêu</th><th>Giá trị</th></tr><tr><td>Số quan sát</td><td>365</td></tr><tr><td>Trung bình</td><td>4.891,72</td></tr><tr><td>Độ lệch chuẩn</td><td>2.896,66</td></tr><tr><td>Nhỏ nhất</td><td>1.122,23</td></tr><tr><td>Trung vị</td><td>4.275,12</td></tr><tr><td>Lớn nhất</td><td>14.593,19</td></tr></table></article></div>
 <div class="card"><h3>03. Biểu đồ phân tích giá và đường trung bình động</h3><p>Biểu đồ giá và đường trung bình động được trình bày trong bảng phân tích tương tác bên dưới.</p><p>Biểu đồ cho thấy giá đạt đỉnh 14.593,19 vào khoảng cuối tháng 4 – đầu tháng 5, sau đó giảm mạnh về vùng 1.200–2.000 ở quý cuối. MA 10 ngày làm mượt dao động nhưng có độ trễ so với giá thực.</p><div class="notice">Biểu đồ gốc được trích từ trang 9 của báo cáo PDF để đối chiếu với biểu đồ tương tác bên dưới. Bảng phân tích tương tác sử dụng dữ liệu abc-27.csv đã được đóng gói cùng website.</div></div>
-
 <div class="interactive-wrap">
-  <div class="eyebrow">KHÁM PHÁ DỮ LIỆU / 365 PHIÊN</div>
-  <h3 class="interactive-title">Bảng phân tích dữ liệu ABC-27</h3>
-  <p class="interactive-sub">Dữ liệu được đọc trực tiếp từ abc-27.csv bạn vừa cung cấp. Chọn cột giá, chu kỳ MA và khoảng phiên; di chuyển chuột lên biểu đồ để xem giá trị. Kéo trên biểu đồ để phóng to, dùng con lăn để thay đổi tỷ lệ và chọn Đặt lại để khôi phục.</p>
-  <div class="controlbar">
-    <div class="control"><label for="stock-column">CHỌN CỘT GIÁ</label><select id="stock-column"><option>Giá_1</option><option>Giá_2</option><option>Giá_3</option><option>Giá_4</option><option>Giá_5</option><option>Giá_6</option><option>Giá_7</option></select></div>
-    <div class="control"><label for="stock-ma">CHU KỲ TRUNG BÌNH ĐỘNG (MA) <span class="range-value" id="stock-ma-label">10 ngày</span></label><input id="stock-ma" type="range" min="2" max="50" value="10"></div>
-    <div class="control"><label for="stock-from">TỪ PHIÊN SỐ</label><input id="stock-from" type="number" min="1" max="365" value="1"></div>
-    <div class="control"><label for="stock-to">ĐẾN PHIÊN SỐ</label><input id="stock-to" type="number" min="1" max="365" value="365"></div>
-    <div class="control-actions"><button class="mini-btn" id="stock-apply">Áp dụng bộ lọc</button><button class="mini-btn" id="stock-reset">Đặt lại</button><button class="mini-btn" id="stock-phóng to-reset">Đặt lại mức phóng to</button></div>
-  </div>
-  <div class="live-stats" id="stock-stats">
-    <div class="live-stat"><b id="stock-count">365</b><span>Số phiên hiển thị</span></div>
-    <div class="live-stat"><b id="stock-mean">—</b><span>Giá trung bình</span></div>
-    <div class="live-stat"><b id="stock-min">—</b><span>Giá thấp nhất</span></div>
-    <div class="live-stat"><b id="stock-max">—</b><span>Giá cao nhất</span></div>
-  </div>
-  <div class="chart-grid-live">
-    <article class="live-card wide"><h4>Biến động giá và đường trung bình động</h4><div class="canvas-box"><canvas id="stock-live-chart"></canvas></div><div class="filter-note">Hướng dẫn: kéo chuột trái để chọn vùng cần phóng to; dùng con lăn để phóng to hoặc thu nhỏ; rê chuột lên biểu đồ để xem số liệu chi tiết.</div></article>
-    <article class="live-card wide"><h4>Bảng dữ liệu theo bộ lọc</h4><div class="data-table-wrap"><table id="stock-data-table"><thead><tr><th>Phiên</th><th>Giá</th><th>MA</th></tr></thead><tbody></tbody></table></div><div class="filter-note" id="stock-table-note">Hiển thị tối đa 100 dòng đầu của khoảng đã lọc.</div></article>
-  </div>
+<div class="eyebrow">KHÁM PHÁ DỮ LIỆU / 365 PHIÊN</div>
+<h3 class="interactive-title">Bảng phân tích dữ liệu ABC-27</h3>
+<p class="interactive-sub">Dữ liệu được đọc trực tiếp từ abc-27.csv bạn vừa cung cấp. Chọn cột giá, chu kỳ MA và khoảng phiên; di chuyển chuột lên biểu đồ để xem giá trị. Kéo trên biểu đồ để phóng to, dùng con lăn để thay đổi tỷ lệ và chọn Đặt lại để khôi phục.</p>
+<div class="controlbar">
+<div class="control"><label for="stock-column">CHỌN CỘT GIÁ</label><select id="stock-column"><option>Giá_1</option><option>Giá_2</option><option>Giá_3</option><option>Giá_4</option><option>Giá_5</option><option>Giá_6</option><option>Giá_7</option></select></div>
+<div class="control"><label for="stock-ma">CHU KỲ TRUNG BÌNH ĐỘNG (MA) <span class="range-value" id="stock-ma-label">10 ngày</span></label><input id="stock-ma" max="50" min="2" type="range" value="10"/></div>
+<div class="control"><label for="stock-from">TỪ PHIÊN SỐ</label><input id="stock-from" max="365" min="1" type="number" value="1"/></div>
+<div class="control"><label for="stock-to">ĐẾN PHIÊN SỐ</label><input id="stock-to" max="365" min="1" type="number" value="365"/></div>
+<div class="control-actions"><button class="mini-btn" id="stock-apply">Áp dụng bộ lọc</button><button class="mini-btn" id="stock-reset">Đặt lại</button><button class="mini-btn" id="stock-phóng to-reset">Đặt lại mức phóng to</button></div>
 </div>
-<div class="card"><h3>04. Mã nguồn Python</h3><p>Chương trình Python xây dựng bảng điều khiển với các công cụ điều khiển, bảng số liệu và biểu đồ.</p><div class="code-actions"><a class="btn" href="code/phan-2-stock.py" download>Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code2')">Xem mã nguồn Python</button></div><pre class="codebox" id="code2" hidden></pre><div class="notice">Bảng phân tích tương tác phía trên sử dụng trực tiếp dữ liệu abc-27.csv. Biểu đồ ảnh trong báo cáo được giữ lại để đối chiếu.</div></div></section>
-
+<div class="live-stats" id="stock-stats">
+<div class="live-stat"><b id="stock-count">365</b><span>Số phiên hiển thị</span></div>
+<div class="live-stat"><b id="stock-mean">—</b><span>Giá trung bình</span></div>
+<div class="live-stat"><b id="stock-min">—</b><span>Giá thấp nhất</span></div>
+<div class="live-stat"><b id="stock-max">—</b><span>Giá cao nhất</span></div>
+</div>
+<div class="chart-grid-live">
+<article class="live-card wide"><h4>Biến động giá và đường trung bình động</h4><div class="canvas-box"><canvas id="stock-live-chart"></canvas></div><div class="filter-note">Hướng dẫn: kéo chuột trái để chọn vùng cần phóng to; dùng con lăn để phóng to hoặc thu nhỏ; rê chuột lên biểu đồ để xem số liệu chi tiết.</div></article>
+<article class="live-card wide"><h4>Bảng dữ liệu theo bộ lọc</h4><div class="data-table-wrap"><table id="stock-data-table"><thead><tr><th>Phiên</th><th>Giá</th><th>MA</th></tr></thead><tbody></tbody></table></div><div class="filter-note" id="stock-table-note">Hiển thị tối đa 100 dòng đầu của khoảng đã lọc.</div></article>
+</div>
+</div>
+<div class="card"><h3>04. Mã nguồn Python</h3><p>Chương trình Python xây dựng bảng điều khiển với các công cụ điều khiển, bảng số liệu và biểu đồ.</p><div class="code-actions"><a class="btn" download="" href="code/phan-2-stock.py">Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code2')">Xem mã nguồn Python</button></div><pre class="codebox" hidden="" id="code2"></pre><div class="notice">Bảng phân tích tương tác phía trên sử dụng trực tiếp dữ liệu abc-27.csv. Biểu đồ ảnh trong báo cáo được giữ lại để đối chiếu.</div></div></section>
 <section class="content-panel" id="panel-regression"><div class="panel-top"><div><div class="eyebrow">CHUYÊN ĐỀ 03 / SỨC KHỎE</div><h2>Mô hình hồi quy tuyến tính</h2><p>Xây dựng ba mô hình dự đoán cholesterol theo tuổi, BMI và kết hợp cả hai biến; đánh giá bằng R², R² hiệu chỉnh, RMSE và kiểm tra chéo bỏ-một.</p></div><span class="pill">THƯ VIỆN HỌC MÁY SCIKIT-LEARN</span></div>
 <div class="stats"><div class="stat"><b>18</b><span>Số quan sát</span></div><div class="stat"><b>0,937</b><span>Tương quan tuổi–chol</span></div><div class="stat"><b>03</b><span>Mô hình hồi quy</span></div></div>
 <div class="card" style="margin-top:18px"><h3>01. So sánh ba mô hình</h3><table class="table"><tr><th>Mô hình</th><th>R²</th><th>R² hiệu chỉnh</th><th>RMSE</th><th>LOO-CV</th></tr><tr><td>Cholesterol ~ tuổi</td><td>0,8775</td><td>0,8698</td><td>0,2853</td><td>0,8484</td></tr><tr><td>Cholesterol ~ BMI</td><td>0,4808</td><td>0,4483</td><td>0,5874</td><td>0,3395</td></tr><tr><td>Cholesterol ~ tuổi + BMI</td><td>0,8815</td><td>0,8657</td><td>0,2806</td><td>0,8206</td></tr></table><p>Mô hình theo tuổi có khả năng khái quát hóa tốt hơn theo LOO-CV trong bộ dữ liệu hiện có. Công cụ dự đoán sử dụng mô hình hai biến theo yêu cầu bài.</p></div>
-<div class="card"><h3>04. Công cụ tính BMI và dự đoán cholesterol</h3><p>Nhập chiều cao, cân nặng và tuổi. Công thức mô hình hai biến trong báo cáo: chol = 0,4555 + 0,0541 × tuổi + 0,0334 × BMI.</p><div class="calc"><div class="field"><label>Chiều cao (cm)</label><input id="height" type="number" value="170" min="1"></div><div class="field"><label>Cân nặng (kg)</label><input id="weight" type="number" value="65" min="1"></div><div class="field"><label>Tuổi</label><input id="age" type="number" value="35" min="1"></div></div><button class="btn primary" style="margin-top:14px" onclick="predictChol()">Tính kết quả</button><div class="result" id="prediction">BMI = 22,5 · Cholesterol dự đoán ≈ 3,10</div><div class="notice">Đây là minh họa công thức hồi quy trong báo cáo, không phải công cụ chẩn đoán y tế. Báo cáo lưu ý mẫu nhỏ (n = 18) và dự đoán ngoài miền dữ liệu có độ tin cậy thấp.</div></div>
-<div class="card"><h3>05. Mã nguồn Python</h3><div class="code-actions"><a class="btn" href="code/phan-3-regression.py" download>Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code3')">Xem mã nguồn Python</button></div><pre class="codebox" id="code3" hidden></pre><div class="notice">Phần biểu đồ và chỉ số được trình bày theo kết quả trong báo cáo PDF.</div></div></section>
-
+<div class="card"><h3>02. Công cụ tính BMI và dự đoán cholesterol</h3><p>Nhập chiều cao, cân nặng và tuổi. Công thức mô hình hai biến trong báo cáo: chol = 0,4555 + 0,0541 × tuổi + 0,0334 × BMI.</p><div class="calc"><div class="field"><label>Chiều cao (cm)</label><input id="height" min="1" type="number" value="170"/></div><div class="field"><label>Cân nặng (kg)</label><input id="weight" min="1" type="number" value="65"/></div><div class="field"><label>Tuổi</label><input id="age" min="1" type="number" value="35"/></div></div><button class="btn primary" onclick="predictChol()" style="margin-top:14px">Tính kết quả</button><div class="result" id="prediction">BMI = 22,5 · Cholesterol dự đoán ≈ 3,10</div><div class="notice">Đây là minh họa công thức hồi quy trong báo cáo, không phải công cụ chẩn đoán y tế. Báo cáo lưu ý mẫu nhỏ (n = 18) và dự đoán ngoài miền dữ liệu có độ tin cậy thấp.</div></div>
+<div class="card"><h3>03. Mã nguồn Python</h3><div class="code-actions"><a class="btn" download="" href="code/phan-3-regression.py">Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code3')">Xem mã nguồn Python</button></div><pre class="codebox" hidden="" id="code3"></pre><div class="notice">Phần biểu đồ và chỉ số được trình bày theo kết quả trong báo cáo PDF.</div></div></section>
 <section class="content-panel" id="panel-economy"><div class="panel-top"><div><div class="eyebrow">CHUYÊN ĐỀ 04 / PHÂN TÍCH KINH TẾ</div><h2>Lạm phát và tăng trưởng GDP Việt Nam</h2><p>Trực quan hóa dữ liệu tăng trưởng GDP giai đoạn 1985–2024 và lạm phát giai đoạn 1996–2024; phân tích mối liên hệ trong giai đoạn dữ liệu chung.</p></div><span class="pill">PANDAS · SEABORN</span></div>
 <div class="stats"><div class="stat"><b>1985–2024</b><span>Chuỗi GDP</span></div><div class="stat"><b>1996–2024</b><span>Chuỗi lạm phát</span></div><div class="stat"><b>29 năm</b><span>Giai đoạn chung</span></div></div>
 <div class="grid2" style="margin-top:18px"><article class="card"><h3>01. Thống kê giai đoạn chung</h3><table class="table"><tr><th>Chỉ tiêu</th><th>GDP (%)</th><th>Lạm phát (%)</th></tr><tr><td>Trung bình</td><td>6,43</td><td>5,61</td></tr><tr><td>Độ lệch chuẩn</td><td>1,43</td><td>5,09</td></tr><tr><td>Nhỏ nhất</td><td>2,60</td><td>−1,70</td></tr><tr><td>Lớn nhất</td><td>9,30</td><td>23,10</td></tr></table></article></div>
-<div class="card"><h3>03. Hệ thống biểu đồ kinh tế Việt Nam</h3><p>Biểu đồ GDP và lạm phát được trình bày trực tiếp ở dạng tương tác bên dưới, có thể lọc khoảng năm, rê chuột xem số liệu và phóng to.</p><div class="notice">Bảng phân tích tương tác sử dụng dữ liệu GDP và lạm phát đã được đóng gói cùng website.</div></div>
-
+<div class="card"><h3>02. Hệ thống biểu đồ kinh tế Việt Nam</h3><p>Biểu đồ GDP và lạm phát được trình bày trực tiếp ở dạng tương tác bên dưới, có thể lọc khoảng năm, rê chuột xem số liệu và phóng to.</p><div class="notice">Bảng phân tích tương tác sử dụng dữ liệu GDP và lạm phát đã được đóng gói cùng website.</div></div>
 <div class="interactive-wrap">
-  <div class="eyebrow">KHÁM PHÁ DỮ LIỆU / 1985—2024</div>
-  <h3 class="interactive-title">Bảng phân tích kinh tế Việt Nam</h3>
-  <p class="interactive-sub">Dữ liệu GDP và lạm phát được đọc từ hai CSV bạn vừa tải lên. Chọn khoảng năm, bật/tắt chỉ tiêu qua chú giải, rê chuột xem số liệu và kéo biểu đồ để phóng to.</p>
-  <div class="controlbar">
-    <div class="control"><label for="eco-from">TỪ NĂM</label><input id="eco-from" type="number" min="1985" max="2024" value="1985"></div>
-    <div class="control"><label for="eco-to">ĐẾN NĂM</label><input id="eco-to" type="number" min="1985" max="2024" value="2024"></div>
-    <div class="control-actions"><button class="mini-btn" id="eco-apply">Áp dụng bộ lọc năm</button><button class="mini-btn" id="eco-reset">Đặt lại</button><button class="mini-btn" id="eco-phóng to-reset">Đặt lại mức phóng to</button></div>
-  </div>
-  <div class="live-stats">
-    <div class="live-stat"><b id="eco-count">40 / 29</b><span>Số năm có dữ liệu GDP / lạm phát</span></div>
-    <div class="live-stat"><b id="eco-gdp-mean">—</b><span>GDP trung bình trong khoảng</span></div>
-    <div class="live-stat"><b id="eco-inf-mean">—</b><span>Lạm phát trung bình trong khoảng năm đã chọn</span></div>
-  </div>
-  <div class="chart-grid-live">
-    <article class="live-card"><h4>Tăng trưởng GDP của Việt Nam (%)</h4><div class="canvas-box"><canvas id="eco-gdp-chart"></canvas></div></article>
-    <article class="live-card"><h4>Tỷ lệ lạm phát của Việt Nam (%)</h4><div class="canvas-box"><canvas id="eco-inf-chart"></canvas></div></article>
-    <article class="live-card wide"><h4>So sánh GDP và lạm phát – hai trục tung</h4><div class="canvas-box"><canvas id="eco-combo-chart"></canvas></div></article>
-    <article class="live-card wide"><h4>Giá trị trung bình theo giai đoạn</h4><div class="canvas-box short"><canvas id="eco-stage-chart"></canvas></div></article>
-  </div>
+<div class="eyebrow">KHÁM PHÁ DỮ LIỆU / 1985—2024</div>
+<h3 class="interactive-title">Bảng phân tích kinh tế Việt Nam</h3>
+<p class="interactive-sub">Dữ liệu GDP và lạm phát được đọc từ hai CSV bạn vừa tải lên. Chọn khoảng năm, bật/tắt chỉ tiêu qua chú giải, rê chuột xem số liệu và kéo biểu đồ để phóng to.</p>
+<div class="controlbar">
+<div class="control"><label for="eco-from">TỪ NĂM</label><input id="eco-from" max="2024" min="1985" type="number" value="1985"/></div>
+<div class="control"><label for="eco-to">ĐẾN NĂM</label><input id="eco-to" max="2024" min="1985" type="number" value="2024"/></div>
+<div class="control-actions"><button class="mini-btn" id="eco-apply">Áp dụng bộ lọc năm</button><button class="mini-btn" id="eco-reset">Đặt lại</button><button class="mini-btn" id="eco-zoom-reset">Đặt lại mức phóng to</button></div>
 </div>
-<div class="card"><h3>04. Mã nguồn Python</h3><div class="code-actions"><a class="btn" href="code/phan-4-gdp.py" download>Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code4')">Xem mã nguồn Python</button></div><pre class="codebox" id="code4" hidden></pre><div class="notice">Bảng phân tích tương tác phía trên sử dụng trực tiếp hai tệp CSV GDP và lạm phát.</div></div></section>
+<div class="live-stats">
+<div class="live-stat"><b id="eco-count">40 / 29</b><span>Số năm có dữ liệu GDP / lạm phát</span></div>
+<div class="live-stat"><b id="eco-gdp-mean">—</b><span>GDP trung bình trong khoảng</span></div>
+<div class="live-stat"><b id="eco-inf-mean">—</b><span>Lạm phát trung bình trong khoảng năm đã chọn</span></div>
+</div>
+<div class="chart-grid-live">
+<article class="live-card"><h4>Tăng trưởng GDP của Việt Nam (%)</h4><div class="canvas-box"><canvas id="eco-gdp-chart"></canvas></div></article>
+<article class="live-card"><h4>Tỷ lệ lạm phát của Việt Nam (%)</h4><div class="canvas-box"><canvas id="eco-inf-chart"></canvas></div></article>
+<article class="live-card wide"><h4>So sánh GDP và lạm phát – hai trục tung</h4><div class="canvas-box"><canvas id="eco-combo-chart"></canvas></div></article>
+<article class="live-card wide"><h4>Giá trị trung bình theo giai đoạn</h4><div class="canvas-box short"><canvas id="eco-stage-chart"></canvas></div></article>
+</div>
+</div>
+<div class="card"><h3>03. Mã nguồn Python</h3><div class="code-actions"><a class="btn" download="" href="code/phan-4-gdp.py">Tải mã nguồn Python</a><button class="btn" onclick="toggleCode('code4')">Xem mã nguồn Python</button></div><pre class="codebox" hidden="" id="code4"></pre><div class="notice">Bảng phân tích tương tác phía trên sử dụng trực tiếp hai tệp CSV GDP và lạm phát.</div></div></section>
 </section>
 </main>
-<footer class="footer"><div class="wrap"><div class="eyebrow">ĐẠI HỌC ĐÀ NẴNG · TRƯỜNG ĐẠI HỌC SƯ PHẠM</div><p><strong>TIỂU LUẬN KẾT THÚC HỌC PHẦN – ỨNG DỤNG CỦA PYTHON NÂNG CAO</strong></p><p>Sinh viên: Huỳnh Thanh Phúc · Lớp: 25CKDL · Mã số sinh viên: 3110525032<br>Giảng viên hướng dẫn: Phan Trần Đức Minh · Khóa học: 2025–2026</p><a class="btn" href="media/bao-cao-python-nang-cao.pdf" target="_blank">Xem báo cáo PDF ↗</a><p style="margin-top:22px">© 2026 · BÁO CÁO DỰ ÁN</p></div></footer>
-
-
-
-
-
+<footer class="footer"><div class="wrap"><div class="eyebrow">ĐẠI HỌC ĐÀ NẴNG · TRƯỜNG ĐẠI HỌC SƯ PHẠM</div><p><strong>TIỂU LUẬN KẾT THÚC HỌC PHẦN – ỨNG DỤNG CỦA PYTHON NÂNG CAO</strong></p><p>Sinh viên: Huỳnh Thanh Phúc · Lớp: 25CKDL · Mã số sinh viên: 3110525032<br/>Giảng viên hướng dẫn: Phan Trần Đức Minh · Khóa học: 2025–2026</p><a class="btn" href="media/bao-cao-python-nang-cao.pdf" target="_blank">Xem báo cáo PDF ↗</a><p style="margin-top:22px">© 2026 · BÁO CÁO DỰ ÁN</p></div></footer>
 <script src="ten-chuyen-de.js"></script>
 <script src="script.js"></script>
 <script src="data.js"></script>
