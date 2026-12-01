@@ -18,7 +18,7 @@
     ...extra
   });
 
-  // MODULE 02: ABC-27 stock explorer
+  // CHUYÊN ĐỀ 02: Phân tích dữ liệu ABC-27
   let stockChart=null;
   const $=id=>document.getElementById(id);
   const maValues=(arr,n)=>arr.map((_,i)=>i<n-1?null:arr.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
@@ -48,7 +48,7 @@
     $('stock-max').textContent=fmt(Math.max(...vals));
     const tbody=$('stock-data-table').querySelector('tbody');
     tbody.innerHTML=rows.slice(0,100).map((r,i)=>`<tr><td>${r.day}</td><td>${fmt(r[col])}</td><td>${maSlice[i]===null?'—':fmt(maSlice[i])}</td></tr>`).join('');
-    $('stock-table-note').textContent=`Đang hiển thị ${Math.min(rows.length,100)} / ${rows.length} dòng trong khoảng phiên ${from}–${to}.`;
+    $('stock-table-note').textContent=`Đang hiển thị ${Math.min(rows.length,100)} trên ${rows.length} dòng trong khoảng phiên ${from}–${to}.`;
   }
   $('stock-apply').addEventListener('click',drawStock);
   $('stock-ma').addEventListener('input',()=>{$('stock-ma-label').textContent=$('stock-ma').value+' ngày'});
@@ -58,7 +58,7 @@
   $('stock-zoom-reset').addEventListener('click',()=>stockChart&&stockChart.resetZoom());
   drawStock();
 
-  // MODULE 04: GDP and inflation explorer
+  // CHUYÊN ĐỀ 04: Phân tích GDP và lạm phát
   let gdpChart=null,infChart=null,comboChart=null,stageChart=null;
   function drawEconomy(){
     let from=Math.max(1985,Math.min(2024,Number($('eco-from').value)||1985));
@@ -81,8 +81,8 @@
     const periods=[['1996–2007',1996,2007],['2008–2012',2008,2012],['2013–2019',2013,2019],['2020–2024',2020,2024]];
     const periodRows=periods.map(p=>{const arr=both.filter(x=>x.year>=p[1]&&x.year<=p[2]);return {label:p[0],gdp:mean(arr.map(x=>x.gdp)),inf:mean(arr.map(x=>x.inflation))}});
     stageChart=new Chart($('eco-stage-chart'),{type:'bar',data:{labels:periodRows.map(x=>x.label),datasets:[
-      {label:'GDP trung bình (%)',data:periodRows.map(x=>x.gdp),backgroundColor:'rgba(53,216,255,.72)',borderColor:'#35d8ff',borderWidth:1},
-      {label:'Lạm phát trung bình (%)',data:periodRows.map(x=>x.inf),backgroundColor:'rgba(255,180,84,.72)',borderColor:'#ffb454',borderWidth:1}
+      {label:'Tăng trưởng GDP trung bình (%)',data:periodRows.map(x=>x.gdp),backgroundColor:'rgba(53,216,255,.72)',borderColor:'#35d8ff',borderWidth:1},
+      {label:'Tỷ lệ lạm phát trung bình (%)',data:periodRows.map(x=>x.inf),backgroundColor:'rgba(255,180,84,.72)',borderColor:'#ffb454',borderWidth:1}
     ]},options:baseOptions({scales:{x:{ticks:{color:tickColor},grid:{color:gridColor}},y:{ticks:{color:tickColor,callback:v=>v+'%'},grid:{color:gridColor}}}})});
   }
   $('eco-apply').addEventListener('click',drawEconomy);

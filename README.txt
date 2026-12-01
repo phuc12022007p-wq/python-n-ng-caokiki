@@ -1,28 +1,35 @@
-PROJECT REPORT WEBSITE - PYTHON NANG CAO
-==========================================
+WEBSITE BAO CAO DU AN - UNG DUNG PYTHON NANG CAO
+=================================================
 
-Cau truc ma nguon de nop:
-- index.html      : cau truc va noi dung website
-- style.css       : giao dien, mau sac, bo cuc va responsive
-- script.js       : chuc nang giao dien, chuyen tab va cac thao tac
-- data.js         : du lieu CSV duoc dong goi de website chay truc tiep
-- dashboard.js    : ve bieu do, loc du lieu, tooltip va zoom
-- assets/         : hinh anh, bieu do
-- code/           : 4 chuong trinh Python theo cac chuyen de
-- data/           : 3 file CSV goc
-- media/          : bao cao PDF va video mo phong
+1. CAU TRUC THU MUC
+- index.html       : Trang bia va noi dung website
+- style.css        : Giao dien, mau sac, bo cuc va hien thi tren dien thoai
+- script.js        : Chuc nang giao dien va chuyen doi 4 chuyen de
+- data.js          : Du lieu duoc dong goi de bieu do hoat dong truc tiep
+- dashboard.js     : Xu ly bieu do, bo loc, tooltip va phong to/thu nho
+- assets/          : Hinh anh va bieu do trong bao cao
+- code/            : Ma nguon Python cua cac chuyen de
+- data/            : Cac tep du lieu CSV goc
+- media/           : Bao cao PDF va video mo phong
+- README.txt       : Tep huong dan nay
 
-CACH CHAY:
-1. Giai nen toan bo thu muc.
-2. Khong di chuyen rieng index.html ra khoi cac file con.
-3. Mo index.html bang Chrome/Edge.
-4. Can Internet de tai Chart.js, plugin zoom va Google Fonts.
+2. CACH MO WEBSITE
+- Giai nen toan bo tep ZIP.
+- Mo thu muc project-report-site.
+- Mo tep index.html bang Chrome hoac Microsoft Edge.
+- Can ket noi Internet de tai thu vien Chart.js, plugin phong to bieu do va Google Fonts.
 
-KHI CHINH SUA:
+3. CAC CHUYEN DE
+- Chuyen de 1: Mo phong chuyen dong Brown.
+- Chuyen de 2: Phan tich du lieu gia co phieu ABC-27.
+- Chuyen de 3: Mo hinh hoi quy tuyen tinh.
+- Chuyen de 4: Phan tich GDP va lam phat Viet Nam.
+
+4. CHINH SUA MA NGUON
+- Sua noi dung va cau truc trang: index.html
 - Sua giao dien: style.css
-- Sua noi dung/cau truc: index.html
-- Sua chuc nang: script.js
-- Sua du lieu dong goi: data.js
-- Sua logic bieu do va bo loc: dashboard.js
+- Sua chuc nang va chuyen tab: script.js
+- Sua du lieu duoc dong goi: data.js
+- Sua bieu do va bo loc: dashboard.js
 
-Luu y: Cac file HTML/CSS/JavaScript da duoc tach rieng, khong gop chung vao index.html.
+Luu y: Giu nguyen cau truc cac tep va thu muc khi nop bai hoac dua website len GitHub Pages.
