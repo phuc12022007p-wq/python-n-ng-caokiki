@@ -4,6 +4,7 @@ WEBSITE BAO CAO DU AN - UNG DUNG PYTHON NANG CAO
 1. CAU TRUC THU MUC
 - index.html       : Trang bia va noi dung website
 - style.css        : Giao dien, mau sac, bo cuc va hien thi tren dien thoai
+- ten-chuyen-de.js : Noi de tu dat ten cho 4 chuyen de
 - script.js        : Chuc nang giao dien va chuyen doi 4 chuyen de
 - data.js          : Du lieu duoc dong goi de bieu do hoat dong truc tiep
 - dashboard.js     : Xu ly bieu do, bo loc, tooltip va phong to/thu nho
@@ -33,3 +34,19 @@ WEBSITE BAO CAO DU AN - UNG DUNG PYTHON NANG CAO
 - Sua bieu do va bo loc: dashboard.js
 
 Luu y: Giu nguyen cau truc cac tep va thu muc khi nop bai hoac dua website len GitHub Pages.
+
+
+5. TU DAT TEN CHO 4 CHUYEN DE
+- Mo tep ten-chuyen-de.js bang Notepad hoac VS Code.
+- Sua 4 ten trong dau ngoac kep:
+  brownian: ten chuyen de 1
+  stock: ten chuyen de 2
+  regression: ten chuyen de 3
+  economy: ten chuyen de 4
+- Luu tep va tai lai index.html. Ten moi se cap nhat tren the chon chuyen de va tieu de cua phan noi dung tuong ung.
+
+
+6. HINH ANH TRONG BAO CAO
+- Cac anh chup nguyen trang PDF va anh bieu do tinh trich tu PDF da duoc loai bo khoi giao dien.
+- Cac bieu do du lieu duoc ve truc tiep bang Chart.js trong cac bang phan tich tuong tac.
+- Video mo phong va cac tai nguyen can thiet khac van duoc giu lai.

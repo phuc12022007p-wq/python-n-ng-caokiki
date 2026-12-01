@@ -3,3 +3,22 @@ function toggleCode(id){const el=document.getElementById(id);if(!el.dataset.load
 function openTab(name){document.querySelectorAll('.content-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.project-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));const panel=document.getElementById('panel-'+name);if(panel){panel.classList.add('active');document.getElementById('workspace').scrollIntoView({behavior:'smooth',block:'start'})}}
 function showHome(){document.querySelectorAll('.content-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.project-tab').forEach(b=>b.classList.remove('active'));document.getElementById('home').scrollIntoView({behavior:'smooth'})}
 function predictChol(){const h=Number(document.getElementById('height').value),w=Number(document.getElementById('weight').value),a=Number(document.getElementById('age').value),out=document.getElementById('prediction');if(!(h>0&&w>0&&a>0)){out.textContent='Vui lòng nhập chiều cao, cân nặng và tuổi hợp lệ.';return}const bmi=w/((h/100)**2),chol=.4555+.0541*a+.0334*bmi;let category=bmi<18.5?'Thiếu cân':bmi<25?'Bình thường':bmi<30?'Thừa cân':bmi<35?'Béo phì độ I':bmi<40?'Béo phì độ II':'Béo phì độ III';let warning=(a<20||a>63||bmi<19.8||bmi>26.7)?'<br><span style="color:#ffbd7a">Cảnh báo: đầu vào ngoài khoảng dữ liệu huấn luyện (tuổi 20–63; BMI 19,8–26,7), độ tin cậy thấp.</span>':'';out.innerHTML=`BMI = <b>${bmi.toFixed(1)}</b> (${category})<br>Cholesterol dự đoán = <b>${chol.toFixed(2)}</b>${warning}`}
+
+
+function capNhatTenChuyenDe(){
+  const ten = window.TEN_CHUYEN_DE || {};
+  const macDinh = {
+    brownian:"Chuyển động Brown",
+    stock:"Phân tích cổ phiếu",
+    regression:"Hồi quy tuyến tính",
+    economy:"Kinh tế Việt Nam"
+  };
+  Object.keys(macDinh).forEach(key=>{
+    const value = (ten[key] || macDinh[key]).trim();
+    const tab = document.querySelector('.project-tab[data-tab="'+key+'"]');
+    const panel = document.getElementById('panel-'+key);
+    if(tab){const label=tab.querySelector('strong'); if(label) label.textContent=value;}
+    if(panel){const heading=panel.querySelector('.panel-top h2'); if(heading) heading.textContent=value;}
+  });
+}
+capNhatTenChuyenDe();
