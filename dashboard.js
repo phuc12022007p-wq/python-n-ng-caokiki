@@ -129,6 +129,8 @@
   // CHUYÊN ĐỀ 04: Phân tích GDP và lạm phát
   let gdpChart=null,infChart=null,comboChart=null,stageChart=null;
   function drawEconomy(){
+    const chartCanvas=$('eco-gdp-chart');
+    if(!chartCanvas || chartCanvas.getBoundingClientRect().width < 40) return;
     let from=Math.max(1985,Math.min(2024,Number($('eco-from').value)||1985));
     let to=Math.max(1985,Math.min(2024,Number($('eco-to').value)||2024));
     if(from>to){[from,to]=[to,from];$('eco-from').value=from;$('eco-to').value=to}
@@ -153,6 +155,20 @@
       {label:'Tỷ lệ lạm phát trung bình (%)',data:periodRows.map(x=>x.inf),backgroundColor:'rgba(255,180,84,.72)',borderColor:'#ffb454',borderWidth:1}
     ]},options:baseOptions({scales:{x:{ticks:{color:tickColor},grid:{color:gridColor}},y:{ticks:{color:tickColor,callback:v=>v+'%'},grid:{color:gridColor}}}})});
   }
+  // Các tab được ẩn lúc tải trang; chỉ khởi tạo biểu đồ khi tab Kinh tế thực sự mở.
+  window.addEventListener('project-tab-opened',event=>{
+    if(event.detail==='economy'){
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        drawEconomy();
+        [gdpChart,infChart,comboChart,stageChart].forEach(chart=>{if(chart){chart.resize();chart.update('none');}});
+      }));
+    }
+  });
+  window.addEventListener('resize',()=>{
+    if(document.getElementById('panel-economy')?.classList.contains('active')){
+      [gdpChart,infChart,comboChart,stageChart].forEach(chart=>{if(chart)chart.resize();});
+    }
+  });
   $('eco-apply').addEventListener('click',drawEconomy);
   $('eco-reset').addEventListener('click',()=>{$('eco-from').value=1985;$('eco-to').value=2024;drawEconomy()});
   $('eco-zoom-reset').addEventListener('click',()=>[gdpChart,infChart,comboChart,stageChart].forEach(c=>c&&c.resetZoom()));
